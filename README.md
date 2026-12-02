@@ -1,49 +1,59 @@
-# Neuschnee-Live-Test 2026/27
+# Live test: 24-hour new-snow forecast for the Swiss Alps, winter 2026/27
 
-Jeden Morgen um 06 UTC (07 Uhr MEZ) sagt unser Modell den Neuschnee der nächsten 24 Stunden an **99 Messfeldern des SLF** in den Schweizer Alpen voraus. Am nächsten Morgen wird nachgemessen. Die Modelle sind seit dem 02.12.2026 eingefroren. Gewertet wird vom 03.12.2026 bis 29.04.2027, die Regeln standen vorher fest ([Protokoll](praeregistrierung/PROTOKOLL.md)).
+Every morning at 06 UTC our model forecasts the new snow of the next 24 hours at **99 study plots of the WSL Institute for Snow and Avalanche Research SLF**. The next morning the snow is measured. The models were frozen on 2 Dec 2026. Scoring runs from 3 Dec 2026 to 29 Apr 2027 under rules fixed in advance ([protocol](praeregistrierung/PROTOKOLL.md), in German).
 
-> **Stand:** Prognose vom 02.12.2026, Lauf 05:12 UTC (pünktlich vor 06 UTC) · gewertete Tage mit Messung: 0 · wird nach jedem Lauf automatisch aktualisiert
+> **Status:** forecast issued 2 Dec 2026, run 05:12 UTC (on time, before 06 UTC) · scored days with measurement: 0 · updated automatically after every run
 
-## Die nächsten 24 Stunden
+## The next 24 hours
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="abb/heute_dunkel.svg">
-  <img src="abb/heute_hell.svg" alt="Prognose der nächsten 24 Stunden je Station" width="760">
+  <img src="abb/heute_hell.svg" alt="Forecast for the next 24 hours per station" width="760">
 </picture>
 
-## Bisher: Prognose und Messung
+## So far: forecast vs. measurement
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="abb/saison_dunkel.svg">
-  <img src="abb/saison_hell.svg" alt="Prognose gegen Messung je Tag" width="760">
+  <img src="abb/saison_hell.svg" alt="Forecast vs. measurement per day" width="760">
 </picture>
 
-Die erste gewertete Messung kommt am Morgen des 04.12. Bis dahin der **Pilot vor dem Einfrieren** (nicht gewertet, 578 Stationstage):
+The first scored measurement arrives on the morning of 4 Dec. Until then: the **pilot before the freeze** (not scored; issue days 25 Nov–1 Dec; the same 579 station-days for every forecast):
 
-| Prognose | mittlerer Fehler (cm) | Treffer bei ≥ 10 cm | Fehlalarme ≥ 10 cm |
+| Forecast | mean abs. error (cm) | hits at ≥ 10 cm measured | false alarms at ≥ 10 cm |
 |---|---|---|---|
-| **Unser Modell (MOS)** | 1,13 | 3 von 47 | 1 |
-| MOS ohne eigene Region | 1,17 | 3 von 47 | 0 |
-| ICON-D2 (DWD), roh | 1,17 | 16 von 47 | 9 |
-| ICON-CH1 (MeteoSchweiz), roh, neuester Lauf | 1,07 | 21 von 47 | 5 |
-| IFS (ECMWF), roh | 1,33 | 10 von 47 | 2 |
-| ICON-CH2, roh | 1,30 | 3 von 47 | 1 |
+| **Our model (MOS), median** | 1.13 | 3 of 47 | 1 |
+| MOS without own region, median | 1.17 | 3 of 47 | 0 |
+| ICON-D2 (DWD), raw, same timing rule | 1.17 | 16 of 47 | 9 |
+| ICON-CH1 (MeteoSwiss), raw, newer runs | 1.07 | 21 of 47 | 5 |
+| IFS (ECMWF), raw, same timing rule | 1.33 | 10 of 47 | 2 |
+| ICON-CH2 (MeteoSwiss), raw, same timing rule | 1.30 | 3 of 47 | 1 |
 
-Fehler = mittlerer absoluter Unterschied zwischen Prognose und Messung in cm. „Treffer bei ≥ 10 cm“ zählt die Stationstage mit mindestens 10 cm Neuschnee, an denen auch mindestens 10 cm vorhergesagt waren.
+**What this shows (pilot):**
 
-## Wie gut war das Modell früher?
+- **Mean error:** our model 1.13 cm, ICON-D2 with the same timing rule 1.17 cm, ICON-CH1 from newer runs 1.07 cm. Our model's average error was slightly lower than ICON-D2's, but higher than ICON-CH1's, which had fresher input.
+- **Heavy snow:** on the 47 station-days with at least 10 cm measured, our median forecast reached 10 cm on 3, ICON-D2 on 16 and ICON-CH1 on 21.
+- **A smaller average error can go together with far fewer hits on strong events.** The point forecast is the median of the predicted distribution. It minimises the average error, but for skewed snowfall it stays well below large amounts, so it is not a heavy-snow signal. For risk applications this is the more relevant finding.
+- **Warning rule (a separate evaluation):** the model warns when its predicted probability of ≥ 10 cm exceeds a threshold fixed before the test. On the same station-days it caught 17 of 47, with 6 false alarms.
+- Seven days with one large snowfall (26–27 Nov) are far too few for a verdict.
+
+Same timing rule = every forecast hour comes from a model run started at least 24 hours earlier, as for our model. ICON-CH1 is only available live from the newest allowed run.
+
+## How did the model do in past winters?
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="abb/rueckblick_dunkel.svg">
-  <img src="abb/rueckblick_hell.svg" alt="Fehler in drei früheren Wintern" width="760">
+  <img src="abb/rueckblick_hell.svg" alt="Error in three past winters" width="760">
 </picture>
 
-In drei früheren Wintern (44 702 Stationstage) lag der Fehler unseres Modells um **16 % unter** dem des rohen ICON-D2, in jeder der 7 Regionen. Dabei hatte das Modell die jeweilige Region und den Winter nie gesehen. Nachgerechnet für Oktober und November 2026 mit den eingefrorenen Modellen: 14 % unter ICON-D2.
+In three earlier winters (44,702 station-days), each predicted by a model that had seen neither that region nor that winter, our median forecast had a **16 % lower mean absolute error** than raw ICON-D2, in all 7 regions. Re-run for October–November 2026 with the frozen models: 14 % lower.
 
-## Mehr
+The same trade-off shows there: on the 3,138 station-days with at least 10 cm measured, the median reached 10 cm on 1,931 (484 false alarms), raw ICON-D2 on 2,343 (1,096 false alarms). The warning rule caught 2,398 with 1,067 false alarms.
 
-- [DETAILS.md](DETAILS.md): Methode, Rückblick, Nachrechnung Herbst 2026, Dateien und Spalten
-- [live/prognosen.csv](live/prognosen.csv): alle Prognosen je Tag, Station und Modell, mit Messung
-- [praeregistrierung/](praeregistrierung/): Protokoll, Manifest und Prüfsummen der eingefrorenen Modelle
+## More
 
-Daten: Messungen WSL-Institut für Schnee- und Lawinenforschung SLF (CC BY 4.0); Wettermodelle über [Open-Meteo](https://open-meteo.com) (CC BY 4.0) von DWD, ECMWF und MeteoSchweiz; SLF-Neuschneekarte über MeteoSchweiz; SLF-Lawinenbulletin (CC BY 4.0). Ein Forschungsprojekt, keine Warnung und kein Ersatz für das [Lawinenbulletin](https://www.slf.ch).
+- [DETAILS.md](DETAILS.md) (German): method, past winters, autumn 2026 re-run, files and columns
+- [live/prognosen.csv](live/prognosen.csv): every forecast per day, station and model, with the measurement
+- [praeregistrierung/](praeregistrierung/): protocol, manifest and checksums of the frozen models
+
+Data: measurements WSL Institute for Snow and Avalanche Research SLF (CC BY 4.0); weather models via [Open-Meteo](https://open-meteo.com) (CC BY 4.0) from DWD, ECMWF and MeteoSwiss; SLF new-snow map via MeteoSwiss; SLF avalanche bulletin (CC BY 4.0). A research project: not a warning and no substitute for the [avalanche bulletin](https://www.slf.ch).

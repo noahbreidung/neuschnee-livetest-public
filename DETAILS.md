@@ -31,8 +31,13 @@ sind 21 Teilmodelle (7 Regionen × 3 Winter) und 44 702 Stationstage.
 | 2025/26 | 17 564 | **1,01** | 1,18 | 1,47 | −14 % |
 | alle | 44 702 | **1,09** | 1,30 | 1,62 | −16 % |
 
-Das MOS ist in allen 7 Regionen besser als rohes ICON-D2. Bei Tagen ab 10 cm erreicht es einen CSI von 0,53,
-ICON-D2 0,55. Der Median unterschätzt große Mengen. Dafür gibt es die Warnregel über P(≥ 10 cm) und P(≥ 30 cm).
+Das MOS hat in allen 7 Regionen einen kleineren mittleren Fehler als rohes ICON-D2. Bei starkem Schnee gilt das nicht:
+An den 3 138 Stationstagen mit gemessenen ≥ 10 cm erreichte die Medianprognose 10 cm an 1 931 Tagen (484 Fehlalarme),
+rohes ICON-D2 an 2 343 (1 096 Fehlalarme). CSI: Median 0,53, ICON-D2 0,55.
+
+Die Warnregel ist eine eigene Auswertung, nicht die Punktprognose. Sie warnt, wenn die vorhergesagte
+Wahrscheinlichkeit für ≥ 10 cm eine vorab festgelegte Schwelle überschreitet. Sie traf 2 398 der 3 138 Fälle bei 1 067
+Fehlalarmen (CSI 0,57).
 
 Diese Zahlen gehören zu Seed 0, so wie die eingefrorenen Modelle. Der Bericht mittelt über 3 Seeds und kommt auf
 1,090.
@@ -57,22 +62,31 @@ MOS gegen ICON-D2: −14 %, also so viel wie im Rückblick.
 Die Cloud-Läufe liefen schon vor dem Einfrieren, mit denselben Modelldateien. Erst ab dem 28.11. lagen sie
 pünktlich vor 06 UTC vor. Deshalb zählt der Pilot **nicht** zur Wertung.
 
-Vergleich auf denselben 579 Stationstagen, Ausgabetage 25.11.–01.12. (Stand 02.12.2026; nach der Messung vom 03.12. kommt der Ausgabetag 02.12. dazu, aktuelle Werte in `live/kennzahlen_pilot_gepaart.csv`):
+Vergleich auf denselben 579 Stationstagen, Ausgabetage 25.11.–01.12. (Stand 02.12.2026; nach der Messung vom 03.12. kommt der Ausgabetag 02.12. dazu, aktuelle Werte in
+`live/kennzahlen_pilot_gepaart.csv` und in der README):
 
-| Prognose | MAE | Treffer bei ≥ 10 cm (47 Fälle) |
-|---|---|---|
-| ICON-CH1 roh, neuester Lauf (V2) | **1,07** | 21 |
-| **MOS gesamt (V1)** | 1,13 | 3 |
-| MOS ohne eigene Region (V1) | 1,17 | 3 |
-| ICON-D2 roh (V1) | 1,17 | 16 |
-| ICON-CH2 roh (V1) | 1,30 | 3 |
-| ICON-CH2-EPS, Median | 1,32 | 2 |
-| IFS roh (V1) | 1,33 | 10 |
+| Prognose | MAE | Treffer bei gemessenen ≥ 10 cm (47 Fälle) | Fehlalarme ≥ 10 cm |
+|---|---|---|---|
+| ICON-CH1 roh, neuester Lauf (V2) | **1,07** | 21 | 5 |
+| **MOS gesamt (V1), Median** | 1,13 | 3 | 1 |
+| MOS ohne eigene Region (V1), Median | 1,17 | 3 | 0 |
+| ICON-D2 roh (V1) | 1,17 | 16 | 9 |
+| ICON-CH2 roh (V1) | 1,30 | 3 | 1 |
+| ICON-CH2-EPS, Median | 1,32 | 2 | 0 |
+| IFS roh (V1) | 1,33 | 10 | 2 |
 
 - V1 bedeutet: Jede Stunde stammt aus einem Lauf, der mindestens 24 h früher gestartet ist. V2 ist der neueste
   erlaubte Lauf und damit deutlich jünger. ICON-CH1 gibt es live nur als V2.
-- Sieben Tage mit einem großen Schneefall am 26.11. sind zu wenig für ein Urteil. Der Pilot zeigt vor allem: Das MOS
-  liegt im Mittel vorn, unterschätzt aber die Schneetage.
+- **Mittlerer Fehler:** Das MOS lag mit 1,13 cm knapp unter ICON-D2 mit derselben Zeitregel (1,17 cm), aber über
+  ICON-CH1 mit jüngeren Läufen (1,07 cm).
+- **Starker Schnee:** Bei gemessenen ≥ 10 cm traf die Medianprognose des MOS 3 von 47 Stationstagen, ICON-D2 16 und
+  ICON-CH1 21.
+- Ein kleinerer Durchschnittsfehler kann also mit deutlich weniger Treffern bei starken Ereignissen einhergehen. Der
+  Median der vorhergesagten Verteilung minimiert den mittleren absoluten Fehler, bleibt bei schiefer Verteilung aber
+  deutlich unter großen Mengen. Für Risikofragen ist das der wichtigere Befund.
+- **Warnregel (eigene Auswertung):** P(≥ 10 cm) über der vorab festgelegten Schwelle traf auf denselben Stationstagen
+  17 von 47 bei 6 Fehlalarmen.
+- Sieben Tage mit einem großen Schneefall (26./27.11.) sind zu wenig für ein Urteil.
 
 ## Wertung ab 03.12.2026
 
