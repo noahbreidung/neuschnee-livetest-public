@@ -1,0 +1,10 @@
+ausgabetag,lauf,start_utc,anlass,puenktlich_vor_06utc,wertung
+2026-11-24,46073895347-1,2026-11-27T22:01,nachholen,False,False
+2026-11-25,lokal-erster-probelauf,unbekannt (lokal),local,False,False
+2026-11-26,45773556279-1,2026-11-26T07:12,push,False,False
+2026-11-27,45971332028-1,2026-11-27T09:10,push,False,False
+2026-11-28,46111014371-1,2026-11-28T05:12,wecker,True,False
+2026-11-29,46228105547-1,2026-11-29T05:12,wecker,True,False
+2026-11-30,46357997542-1,2026-11-30T05:12,wecker,True,False
+2026-12-01,46581218032-1,2026-12-01T05:12,wecker,True,False
+2026-12-02,46815366296-1,2026-12-02T05:12,wecker,True,False
