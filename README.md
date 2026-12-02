@@ -1,131 +1,49 @@
 # Neuschnee-Live-Test 2026/27
 
-Eine Prognose für den Neuschnee der nächsten 24 Stunden an 99 Schweizer Messfeldern des SLF. Sie wird jeden Morgen um
-06 UTC ausgegeben und am nächsten Morgen mit der Messung verglichen. Die Modelle sind seit dem **02.12.2026
-eingefroren**. Gewertet wird ab **Ausgabetag 03.12.2026** bis 29.04.2027.
+Jeden Morgen um 06 UTC (07 Uhr MEZ) sagt unser Modell den Neuschnee der nächsten 24 Stunden an **99 Messfeldern des SLF** in den Schweizer Alpen voraus. Am nächsten Morgen wird nachgemessen. Die Modelle sind seit dem 02.12.2026 eingefroren. Gewertet wird vom 03.12.2026 bis 29.04.2027, die Regeln standen vorher fest ([Protokoll](praeregistrierung/PROTOKOLL.md)).
 
-Dieses Repository enthält die Ergebnisse. Der Betrieb, also Abrufe, Cloud-Läufe und Modelle, läuft in einem
-getrennten Repository.
+> **Stand:** Prognose vom 02.12.2026, Lauf 05:12 UTC (pünktlich vor 06 UTC) · gewertete Tage mit Messung: 0 · wird nach jedem Lauf automatisch aktualisiert
 
-- **Vorhersage:** `HN_1D` in cm für das Fenster (D 06 UTC, D+1 06 UTC], gemessen am Morgen D+1.
-- **Unser Modell (MOS):** LightGBM mit Bernoulli-Gamma-Verteilung. Eingaben sind die Wettermodelle ICON-D2 (DWD)
-  und IFS 0,25° (ECMWF) aus dem Vortageslauf sowie das Gelände. Stationsmessungen gehen nicht ein. Die
-  Punktprognose ist der Median.
-- **Vergleiche:** die rohen Wettermodelle ICON-D2, ICON-CH1/CH2 (MeteoSchweiz), IFS und AIFS. Dazu kommen ab 03.12.
-  die SLF-Neuschneekarte und der Neuschnee aus dem SLF-Lawinenbulletin.
-- **Fehlermaß:** MAE in cm. Kleiner ist besser.
+## Die nächsten 24 Stunden
 
-## Ergebnisse
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="abb/heute_dunkel.svg">
+  <img src="abb/heute_hell.svg" alt="Prognose der nächsten 24 Stunden je Station" width="760">
+</picture>
 
-### 1. Rückblick: Testwinter 2024–2026 (Stufe 3)
+## Bisher: Prognose und Messung
 
-Jede Zeile wurde von einem Modell vorhergesagt, das **weder diese Region noch diesen Winter** im Training hatte. Das
-sind 21 Teilmodelle (7 Regionen × 3 Winter) und 44 702 Stationstage.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="abb/saison_dunkel.svg">
+  <img src="abb/saison_hell.svg" alt="Prognose gegen Messung je Tag" width="760">
+</picture>
 
-| Winter | Stationstage | MOS | ICON-D2 roh | IFS roh | MOS gegen ICON-D2 |
-|---|---|---|---|---|---|
-| 2023/24 (ab 05.02.) | 8 772 | **1,56** | 1,87 | 2,42 | −16 % |
-| 2024/25 | 18 366 | **0,95** | 1,15 | 1,37 | −18 % |
-| 2025/26 | 17 564 | **1,01** | 1,18 | 1,47 | −14 % |
-| alle | 44 702 | **1,09** | 1,30 | 1,62 | −16 % |
+Die erste gewertete Messung kommt am Morgen des 04.12. Bis dahin der **Pilot vor dem Einfrieren** (nicht gewertet, 578 Stationstage):
 
-Das MOS ist in allen 7 Regionen besser als rohes ICON-D2. Bei Tagen ab 10 cm erreicht es einen CSI von 0,53,
-ICON-D2 0,55. Der Median unterschätzt große Mengen. Dafür gibt es die Warnregel über P(≥ 10 cm) und P(≥ 30 cm).
+| Prognose | mittlerer Fehler (cm) | Treffer bei ≥ 10 cm | Fehlalarme ≥ 10 cm |
+|---|---|---|---|
+| **Unser Modell (MOS)** | 1,13 | 3 von 47 | 1 |
+| MOS ohne eigene Region | 1,17 | 3 von 47 | 0 |
+| ICON-D2 (DWD), roh | 1,17 | 16 von 47 | 9 |
+| ICON-CH1 (MeteoSchweiz), roh, neuester Lauf | 1,07 | 21 von 47 | 5 |
+| IFS (ECMWF), roh | 1,33 | 10 von 47 | 2 |
+| ICON-CH2, roh | 1,30 | 3 von 47 | 1 |
 
-Diese Zahlen gehören zu Seed 0, so wie die eingefrorenen Modelle. Der Bericht mittelt über 3 Seeds und kommt auf
-1,090.
+Fehler = mittlerer absoluter Unterschied zwischen Prognose und Messung in cm. „Treffer bei ≥ 10 cm“ zählt die Stationstage mit mindestens 10 cm Neuschnee, an denen auch mindestens 10 cm vorhergesagt waren.
 
-### 2. Nachgerechnet: Herbst 2026 mit den eingefrorenen Modellen
+## Wie gut war das Modell früher?
 
-Die eingefrorenen Modelle wurden mit Daten bis 30.04.2026 trainiert. Hier rechnen sie die Tage vom 01.10. bis
-30.11.2026 nach, die sie nie gesehen haben. Die Eingaben stammen aus dem Archiv, und zwar nach derselben Zeitregel
-wie live: Jede Stunde kommt aus einem Lauf, der mindestens 24 h früher gestartet ist. Gerechnet wurde auf dem
-damaligen regulären ICON-D2-Gitter. Das ist eine Nachrechnung, keine Live-Prognose.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="abb/rueckblick_dunkel.svg">
+  <img src="abb/rueckblick_hell.svg" alt="Fehler in drei früheren Wintern" width="760">
+</picture>
 
-| Messtage | Stationstage | MOS gesamt | MOS ohne eigene Region | MOS nur IFS | ICON-D2 roh | IFS roh |
-|---|---|---|---|---|---|---|
-| Oktober | 1 753 | **0,20** | 0,19 | 0,25 | 0,26 | 0,42 |
-| November | 2 712 | **1,02** | 1,05 | 1,19 | 1,18 | 1,66 |
-| zusammen | 4 465 | **0,70** | 0,71 | 0,82 | 0,82 | 1,17 |
+In drei früheren Wintern (44 702 Stationstage) lag der Fehler unseres Modells um **16 % unter** dem des rohen ICON-D2, in jeder der 7 Regionen. Dabei hatte das Modell die jeweilige Region und den Winter nie gesehen. Nachgerechnet für Oktober und November 2026 mit den eingefrorenen Modellen: 14 % unter ICON-D2.
 
-MOS gegen ICON-D2: −14 %, also so viel wie im Rückblick.
+## Mehr
 
-### 3. Live-Läufe vor der Wertung (Pilot, 24.11.–02.12.2026)
+- [DETAILS.md](DETAILS.md): Methode, Rückblick, Nachrechnung Herbst 2026, Dateien und Spalten
+- [live/prognosen.csv](live/prognosen.csv): alle Prognosen je Tag, Station und Modell, mit Messung
+- [praeregistrierung/](praeregistrierung/): Protokoll, Manifest und Prüfsummen der eingefrorenen Modelle
 
-Die Cloud-Läufe liefen schon vor dem Einfrieren, mit denselben Modelldateien. Erst ab dem 28.11. lagen sie
-pünktlich vor 06 UTC vor. Deshalb zählt der Pilot **nicht** zur Wertung.
-
-Vergleich auf denselben 579 Stationstagen, Ausgabetage 25.11.–01.12.:
-
-| Prognose | MAE | Treffer bei ≥ 10 cm (47 Fälle) |
-|---|---|---|
-| ICON-CH1 roh, neuester Lauf (V2) | **1,07** | 21 |
-| **MOS gesamt (V1)** | 1,13 | 3 |
-| MOS ohne eigene Region (V1) | 1,17 | 3 |
-| ICON-D2 roh (V1) | 1,17 | 16 |
-| ICON-CH2 roh (V1) | 1,30 | 3 |
-| ICON-CH2-EPS, Median | 1,32 | 2 |
-| IFS roh (V1) | 1,33 | 10 |
-
-- V1 bedeutet: Jede Stunde stammt aus einem Lauf, der mindestens 24 h früher gestartet ist. V2 ist der neueste
-  erlaubte Lauf und damit deutlich jünger. ICON-CH1 gibt es live nur als V2.
-- Sieben Tage mit einem großen Schneefall am 26.11. sind zu wenig für ein Urteil. Der Pilot zeigt vor allem: Das MOS
-  liegt im Mittel vorn, unterschätzt aber die Schneetage.
-
-## Wertung ab 03.12.2026
-
-Das eingefrorene Protokoll liegt in `praeregistrierung/PROTOKOLL.md`. Die Hypothesen:
-
-- **H1:** MOS ohne eigene Region schlägt rohes ICON-D2.
-- **H2:** MOS gesamt schlägt rohes ICON-CH1.
-- **H3:** MOS gesamt schlägt rohes ICON-D2.
-
-Getestet wird mit einem gepaarten Block-Bootstrap über Kalenderwochen mit Holm-Korrektur. Die Prüfsummen der
-Modelle stehen in `praeregistrierung/EINGEFROREN.txt` und `manifest.json`. Beide Dateien sind byte-genau wie im
-eingefrorenen Stand, so dass sie nachprüfbar sind:
-
-```
-sha256sum praeregistrierung/manifest.json   # 89167264061564810dfafa7f652df4c37a7a8460ce7563869ab85254eb15950e
-```
-
-Hinweis: Seit dem 30.11.2026 liefert Open-Meteo ICON-D2 nur noch auf dem nativen Gitter. Nachgerechnet für
-Oktober/November kostet das MOS dadurch etwa 2,5 % MAE und rohes ICON-D2 etwa 5 %. Die Einzelheiten stehen in
-Abschnitt 10 des Protokolls.
-
-## Dateien
-
-| Pfad | Inhalt |
-|---|---|
-| `rueckblick_stufe3/prognosen.csv.gz` | 44 702 Stationstage × 6 Prognosen mit Messung, Region, Winter |
-| `rueckblick_stufe3/kennzahlen.csv` | Kennzahlen je Winter und je Region |
-| `nachgerechnet_herbst_2026/prognosen.csv` | eingefrorene Modelle 01.10.–30.11.2026, mit Quantilen und Wahrscheinlichkeiten |
-| `nachgerechnet_herbst_2026/kennzahlen.csv` | Kennzahlen je Monat, gepaart |
-| `live/prognosen.csv` | alle Live-Prognosen je Ausgabetag, Station und Modell, mit Messung, sobald vorhanden |
-| `live/laeufe.csv` | gewählter Lauf je Ausgabetag, Startzeit, pünktlich ja/nein, Wertung ja/nein |
-| `live/kennzahlen_pilot*.csv` | Kennzahlen des Piloten, je Tag und gepaart |
-| `stationen.csv` | 99 Stationen: SLF-Code, Region (1–7), Lage, Höhe |
-| `praeregistrierung/` | Protokoll, Manifest, Prüfsummen |
-
-**Wichtige Spalten:**
-- `prognose_cm`: Punktprognose (Median, bei rohen Modellen der Wert selbst).
-- `q10`, `q90`: 10- und 90-%-Quantil.
-- `p_ab_10cm`, `p_ab_30cm`: Wahrscheinlichkeit für mindestens 10 bzw. 30 cm.
-- `hn_gemessen_cm`: SLF-Messung HN_1D. Fehlt die Messung, bleibt das Feld leer, nie 0.
-- **Modellnamen:**
-  - `mos_gesamt`: alle Regionen.
-  - `mos_loro`: Jede Station wird vom Modell ohne ihre Region vorhergesagt.
-  - `mos_ifs_*`: nur IFS.
-  - `roh_*`: Niederschlag × Schneeanteil ÷ Dichte, aus der Temperatur.
-  - `eps_*_median`: Median der Ensemble-Member, nur wenn mindestens 2/3 der Member vollständig sind.
-
-## Quellen und Lizenzen
-
-- **Messungen:** WSL-Institut für Schnee- und Lawinenforschung SLF, [www.slf.ch](https://www.slf.ch), CC BY 4.0,
-  doi:[10.16904/envidat.408](https://doi.org/10.16904/envidat.408).
-- **Wettervorhersagen und Ensembles:** über [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Die Modelle stammen
-  von:
-  - Deutscher Wetterdienst (ICON-D2),
-  - ECMWF (IFS, AIFS),
-  - MeteoSchweiz (ICON-CH1/CH2 und CH1/CH2-EPS).
-
-Die Prognosen sind ein Forschungsprojekt. Sie sind keine Warnung und kein Ersatz für das Lawinenbulletin.
+Daten: Messungen WSL-Institut für Schnee- und Lawinenforschung SLF (CC BY 4.0); Wettermodelle über [Open-Meteo](https://open-meteo.com) (CC BY 4.0) von DWD, ECMWF und MeteoSchweiz; SLF-Neuschneekarte über MeteoSchweiz; SLF-Lawinenbulletin (CC BY 4.0). Ein Forschungsprojekt, keine Warnung und kein Ersatz für das [Lawinenbulletin](https://www.slf.ch).
