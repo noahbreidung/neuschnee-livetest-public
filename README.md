@@ -29,6 +29,17 @@ The first scored measurement arrives on the morning of 4 Dec. Until then: the **
 | IFS (ECMWF), raw, same timing rule | 1.30 | 10 of 48 | 2 |
 | ICON-CH2 (MeteoSwiss), raw, same timing rule | 1.26 | 3 of 48 | 1 |
 
+**Accuracy when a lot of snow was measured** (48 station-days with at least 10 cm, 0 with at least 30 cm; mean error < 0 means the forecast was too low):
+
+| Forecast | error at ≥ 10 cm (cm) | mean error at ≥ 10 cm (cm) | error at ≥ 30 cm (cm) | mean error at ≥ 30 cm (cm) | hits at ≥ 30 cm |
+|---|---|---|---|---|---|
+| **Our model (MOS), median** | 7.41 | -7.41 | – | – | 0 of 0 |
+| MOS without own region, median | 7.61 | -7.61 | – | – | 0 of 0 |
+| ICON-D2 (DWD), raw, same timing rule | 5.58 | -4.73 | – | – | 0 of 0 |
+| ICON-CH1 (MeteoSwiss), raw, newer runs | 4.55 | -3.68 | – | – | 0 of 0 |
+| IFS (ECMWF), raw, same timing rule | 6.34 | -6.17 | – | – | 0 of 0 |
+| ICON-CH2 (MeteoSwiss), raw, same timing rule | 7.36 | -7.08 | – | – | 0 of 0 |
+
 **What this shows (pilot):**
 
 - **Mean error:** our model 1.09 cm, ICON-D2 with the same timing rule 1.14 cm, ICON-CH1 from newer runs 1.04 cm. Our model's average error was slightly lower than ICON-D2's, but higher than ICON-CH1's, which had fresher input.
