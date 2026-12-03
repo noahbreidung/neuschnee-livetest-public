@@ -2,7 +2,7 @@
 
 Every morning at 06 UTC our model forecasts the new snow of the next 24 hours at **99 study plots of the WSL Institute for Snow and Avalanche Research SLF**. The next morning the snow is measured. The models were frozen on 2 Dec 2026. Scoring runs from 3 Dec 2026 to 29 Apr 2027 under rules fixed in advance ([protocol](praeregistrierung/PROTOKOLL.md), in German).
 
-> **Status:** forecast issued 3 Dec 2026, run 03:06 UTC (on time, before 06 UTC) · scored days with measurement: 0 · updated automatically after every run
+> **Status:** forecast issued 3 Dec 2026, run 03:43 UTC (on time, before 06 UTC) · scored days with measurement: 0 · updated automatically after every run
 
 ## The next 24 hours
 
