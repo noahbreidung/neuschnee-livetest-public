@@ -10,3 +10,4 @@ ausgabetag,lauf,start_utc,anlass,puenktlich_vor_06utc,wertung
 2026-12-02,46815366296-1,2026-12-02T05:12,wecker,True,False
 2026-12-03,47040840391-1,2026-12-03T05:13,wecker,True,True
 2026-12-04,47271592124-1,2026-12-04T05:08,schedule,True,True
+2026-12-05,47480466403-1,2026-12-05T04:47,wecker,True,True

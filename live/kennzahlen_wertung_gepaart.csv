@@ -1,1 +1,6 @@
-
+modell,n,tage,mae_cm,bias_cm,prognose_mittel_cm,gemessen_mittel_cm,faelle_ab_10cm,treffer_10cm,fehlalarme_10cm,csi_10,mae_ab_10cm,bias_ab_10cm,faelle_ab_30cm,treffer_30cm,mae_ab_30cm,bias_ab_30cm
+mos_gesamt V1,88,1.0,0.0,0.0,0.0,0.0,0,0,0,,,,0,0,,
+mos_loro V1,88,1.0,0.0,0.0,0.0,0.0,0,0,0,,,,0,0,,
+roh_ch1 V2,88,1.0,0.0,0.0,0.0,0.0,0,0,0,,,,0,0,,
+roh_d2 V1,88,1.0,0.0,0.0,0.0,0.0,0,0,0,,,,0,0,,
+roh_ifs V1,88,1.0,0.002,0.002,0.002,0.0,0,0,0,,,,0,0,,

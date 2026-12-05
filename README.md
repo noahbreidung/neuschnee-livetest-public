@@ -2,7 +2,7 @@
 
 Every morning at 06 UTC our model forecasts the new snow of the next 24 hours at **99 study plots of the WSL Institute for Snow and Avalanche Research SLF**. The next morning the snow is measured. The models were frozen on 2 Dec 2026. Scoring runs from 3 Dec 2026 to 29 Apr 2027 under rules fixed in advance ([protocol](praeregistrierung/PROTOKOLL.md), in German).
 
-> **Status:** forecast issued 4 Dec 2026, run 05:08 UTC (on time, before 06 UTC) · scored days with measurement: 0 · updated automatically after every run
+> **Status:** forecast issued 5 Dec 2026, run 04:47 UTC (on time, before 06 UTC) · scored days with measurement: 1 · updated automatically after every run
 
 ## The next 24 hours
 
@@ -18,35 +18,43 @@ Every morning at 06 UTC our model forecasts the new snow of the next 24 hours at
   <img src="abb/saison_hell.svg" alt="Forecast vs. measurement per day" width="760">
 </picture>
 
-The first scored measurement arrives on the morning of 4 Dec. Until then: the **pilot before the freeze** (not scored; issue days 25 Nov–1 Dec; the same 687 station-days for every forecast):
+**Interim scoring** (88 station-days on 1 days; every forecast on the same station-days):
 
 | Forecast | mean abs. error (cm) | hits at ≥ 10 cm measured | false alarms at ≥ 10 cm |
 |---|---|---|---|
-| **Our model (MOS), median** | 0.95 | 3 of 48 | 1 |
-| MOS without own region, median | 0.98 | 3 of 48 | 0 |
-| ICON-D2 (DWD), raw, same timing rule | 1.01 | 16 of 48 | 10 |
-| ICON-CH1 (MeteoSwiss), raw, newer runs | 0.91 | 21 of 48 | 6 |
-| IFS (ECMWF), raw, same timing rule | 1.13 | 10 of 48 | 2 |
-| ICON-CH2 (MeteoSwiss), raw, same timing rule | 1.09 | 3 of 48 | 1 |
+| **Our model (MOS), median** | 0.00 | 0 of 0 | 0 |
+| MOS without own region, median | 0.00 | 0 of 0 | 0 |
+| ICON-D2 (DWD), raw, same timing rule | 0.00 | 0 of 0 | 0 |
+| ICON-CH1 (MeteoSwiss), raw, newer runs | 0.00 | 0 of 0 | 0 |
+| IFS (ECMWF), raw, same timing rule | 0.00 | 0 of 0 | 0 |
 
-**Accuracy when a lot of snow was measured** (48 station-days with at least 10 cm, 0 with at least 30 cm; mean error < 0 means the forecast was too low):
+**Accuracy when a lot of snow was measured** (0 station-days with at least 10 cm, 0 with at least 30 cm; mean error < 0 means the forecast was too low):
 
 | Forecast | error at ≥ 10 cm (cm) | mean error at ≥ 10 cm (cm) | error at ≥ 30 cm (cm) | mean error at ≥ 30 cm (cm) | hits at ≥ 30 cm |
 |---|---|---|---|---|---|
-| **Our model (MOS), median** | 7.41 | -7.41 | – | – | 0 of 0 |
-| MOS without own region, median | 7.61 | -7.61 | – | – | 0 of 0 |
-| ICON-D2 (DWD), raw, same timing rule | 5.58 | -4.73 | – | – | 0 of 0 |
-| ICON-CH1 (MeteoSwiss), raw, newer runs | 4.55 | -3.68 | – | – | 0 of 0 |
-| IFS (ECMWF), raw, same timing rule | 6.34 | -6.17 | – | – | 0 of 0 |
-| ICON-CH2 (MeteoSwiss), raw, same timing rule | 7.36 | -7.08 | – | – | 0 of 0 |
+| **Our model (MOS), median** | – | – | – | – | 0 of 0 |
+| MOS without own region, median | – | – | – | – | 0 of 0 |
+| ICON-D2 (DWD), raw, same timing rule | – | – | – | – | 0 of 0 |
+| ICON-CH1 (MeteoSwiss), raw, newer runs | – | – | – | – | 0 of 0 |
+| IFS (ECMWF), raw, same timing rule | – | – | – | – | 0 of 0 |
 
-**What this shows (pilot):**
+**What this shows:**
 
-- **Mean error:** our model 0.95 cm, ICON-D2 with the same timing rule 1.01 cm, ICON-CH1 from newer runs 0.91 cm. Our model's average error was slightly lower than ICON-D2's, but higher than ICON-CH1's, which had fresher input.
-- **Heavy snow:** on the 48 station-days with at least 10 cm measured, our median forecast reached 10 cm on 3, ICON-D2 on 16 and ICON-CH1 on 21.
+- **Mean error:** our model 0.00 cm, ICON-D2 with the same timing rule 0.00 cm, ICON-CH1 from newer runs 0.00 cm. Our model's average error was slightly higher than ICON-D2's, but not higher than ICON-CH1's, which had fresher input.
+- **Heavy snow:** on the 0 station-days with at least 10 cm measured, our median forecast reached 10 cm on 0, ICON-D2 on 0 and ICON-CH1 on 0.
 - **A smaller average error can go together with far fewer hits on strong events.** The point forecast is the median of the predicted distribution. It minimises the average error, but for skewed snowfall it stays well below large amounts, so it is not a heavy-snow signal. For risk applications this is the more relevant finding.
-- **Warning rule (a separate evaluation):** the model warns when its predicted probability of ≥ 10 cm exceeds a threshold fixed before the test. On the same station-days it caught 17 of 48, with 7 false alarms.
-- Seven days with one large snowfall (26–27 Nov) are far too few for a verdict.
+- **Warning rule (a separate evaluation):** the model warns when its predicted probability of ≥ 10 cm exceeds a threshold fixed before the test. On the same station-days it caught 0 of 0, with 0 false alarms.
+
+Swiss reference forecasts, each on the station-days where it is available:
+
+| Forecast | station-days | its error (cm) | our model, same days (cm) | days with ≥ 10 cm measured | its error there (cm) | our model there (cm) |
+|---|---|---|---|---|---|---|
+| SLF new-snow map (class midpoint) | 88 | 0.00 | 0.00 | 0 | – | – |
+| SLF avalanche bulletin | 88 | 0.00 | 0.00 | 0 | – | – |
+
+The map only gives classes (1–10 cm, 10–20 cm …); its error uses the class midpoint. The bulletin covers 16–16 UTC and is written for avalanche terrain, not study plots; its second part is published 10 hours after our forecast.
+
+This is a descriptive interim result. The hypotheses are decided in May 2027 with the pre-registered test.
 
 Same timing rule = every forecast hour comes from a model run started at least 24 hours earlier, as for our model. ICON-CH1 is only available live from the newest allowed run.
 
