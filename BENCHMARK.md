@@ -4,7 +4,7 @@
 
 **A pre-registered live test, winter 2026/27.** Every morning before 06 UTC, a statistical post-processing model turns two numerical weather forecasts, ICON-D2 (DWD) and IFS (ECMWF), into a probabilistic forecast of the next 24 hours' new snow at 99 study plots of the WSL Institute for Snow and Avalanche Research SLF. The next morning the forecast is compared with the measurement. The models were frozen on 2 December 2026; forecasts issued from 3 December 2026 to 29 April 2027 are scored under rules fixed in advance.
 
-> **Live status** (updated automatically after every run): forecast issued 23 Dec 2026, run started 05:12 UTC, on time · 19 scored days with a measurement so far
+> **Live status** (updated automatically after every run): forecast issued 24 Dec 2026, run started 04:47 UTC, on time · 20 scored days with a measurement so far
 
 ## Key results
 
@@ -12,7 +12,7 @@
 |---|--:|--:|--:|--:|
 | Hindcast of three winters (2024–2026); every forecast from a model that had seen neither that region nor that winter | 44,702 | 1.09 | 1.30 | **−16 %** |
 | Re-run of October–November 2026 with the frozen models | 4,465 | 0.70 | 0.82 | **−14 %** |
-| Live test since 3 Dec 2026, interim (19 days) | 1,748 | 1.46 | 1.89 | −23 % |
+| Live test since 3 Dec 2026, interim (20 days) | 1,844 | 1.37 | 1.78 | −23 % |
 
 Mean absolute error of the forecast median in cm; both forecasts on the same station-days.
 
@@ -27,7 +27,7 @@ Mean absolute error of the forecast median in cm; both forecasts on the same sta
   <img src="figures/today_light.svg" alt="Forecast medians by station elevation, and the stations with the highest forecast" width="760">
 </picture>
 
-Our model expects the most new snow at **Weissfluhjoch (2536 m)**: 6 cm, with an 80 % interval of 2 to 12 cm. Raw ICON-D2 gives 16 cm there, raw ICON-CH1 5 cm. At least 1 cm is expected at 32 of 99 stations, at least 10 cm at 0.
+Our model expects the most new snow at **Motta Naluns (2150 m)**: 26 cm, with an 80 % interval of 11 to 49 cm. Raw ICON-D2 gives 35 cm there, raw ICON-CH1 24 cm. At least 1 cm is expected at 55 of 99 stations, at least 10 cm at 22.
 
 Yellow triangles: new snow from the SLF avalanche bulletin of yesterday 16 UTC, the newest at forecast time, converted to station elevation. It covers 16 to 16 UTC and is written for avalanche terrain, not study plots, so it is shown for orientation only.
 
@@ -38,38 +38,38 @@ Yellow triangles: new snow from the SLF avalanche bulletin of yesterday 16 UTC, 
   <img src="figures/season_light.svg" alt="Forecast vs. measurement per day" width="760">
 </picture>
 
-**Interim scores** (1,748 station-days on 19 days; every forecast on the same station-days):
+**Interim scores** (1,844 station-days on 20 days; every forecast on the same station-days):
 
 | Forecast | Mean abs. error (cm) | Hits at ≥ 10 cm measured | False alarms at ≥ 10 cm |
 |---|--:|--:|--:|
-| **Our model (MOS), median** | 1.46 | 100 of 196 | 28 |
-| MOS without own region, median | 1.54 | 98 of 196 | 32 |
-| ICON-D2 (DWD), raw, same timing rule | 1.89 | 120 of 196 | 53 |
-| ICON-CH1 (MeteoSwiss), raw, newer runs | 1.83 | 124 of 196 | 57 |
-| IFS (ECMWF), raw, same timing rule | 2.26 | 133 of 196 | 109 |
+| **Our model (MOS), median** | 1.37 | 100 of 195 | 28 |
+| MOS without own region, median | 1.45 | 98 of 195 | 32 |
+| ICON-D2 (DWD), raw, same timing rule | 1.78 | 120 of 195 | 53 |
+| ICON-CH1 (MeteoSwiss), raw, newer runs | 1.72 | 124 of 195 | 57 |
+| IFS (ECMWF), raw, same timing rule | 2.14 | 133 of 195 | 109 |
 
 **What this shows so far:**
 
-- **Average error:** our model 1.46 cm, raw ICON-D2 with the same timing rule 1.89 cm (−23 % for our model), raw ICON-CH1 from newer runs 1.83 cm (−20 %). 530 of the 1,748 station-days had at least 1 cm of new snow.
-- **Heavy snow:** on the 196 station-days with at least 10 cm measured, our median forecast reached 10 cm on 100, raw ICON-D2 on 120 and raw ICON-CH1 on 124. The median minimises the average error but stays below large amounts; it is not meant as a heavy-snow signal.
-- **Warning rule** (separate evaluation: the predicted probability of ≥ 10 cm exceeds a threshold fixed before the test): 148 of 196 caught, 84 false alarms.
+- **Average error:** our model 1.37 cm, raw ICON-D2 with the same timing rule 1.78 cm (−23 % for our model), raw ICON-CH1 from newer runs 1.72 cm (−20 %). 537 of the 1,844 station-days had at least 1 cm of new snow.
+- **Heavy snow:** on the 195 station-days with at least 10 cm measured, our median forecast reached 10 cm on 100, raw ICON-D2 on 120 and raw ICON-CH1 on 124. The median minimises the average error but stays below large amounts; it is not meant as a heavy-snow signal.
+- **Warning rule** (separate evaluation: the predicted probability of ≥ 10 cm exceeds a threshold fixed before the test): 148 of 195 caught, 84 false alarms.
 
-**When a lot of snow was measured** (196 station-days with at least 10 cm, 20 with at least 30 cm; a negative mean error means the forecast was too low):
+**When a lot of snow was measured** (195 station-days with at least 10 cm, 19 with at least 30 cm; a negative mean error means the forecast was too low):
 
 | Forecast | Abs. error at ≥ 10 cm (cm) | Mean error at ≥ 10 cm (cm) | Abs. error at ≥ 30 cm (cm) | Mean error at ≥ 30 cm (cm) | Hits at ≥ 30 cm |
 |---|--:|--:|--:|--:|--:|
-| **Our model (MOS), median** | 7.31 | -5.58 | 16.20 | -16.20 | 1 of 20 |
-| MOS without own region, median | 7.74 | -5.96 | 15.82 | -15.62 | 3 of 20 |
-| ICON-D2 (DWD), raw, same timing rule | 8.57 | -1.32 | 12.51 | -4.82 | 10 of 20 |
-| ICON-CH1 (MeteoSwiss), raw, newer runs | 8.23 | -0.97 | 11.70 | -3.14 | 11 of 20 |
-| IFS (ECMWF), raw, same timing rule | 8.13 | -1.82 | 13.29 | -10.34 | 8 of 20 |
+| **Our model (MOS), median** | 7.15 | -5.40 | 14.95 | -14.95 | 1 of 19 |
+| MOS without own region, median | 7.58 | -5.79 | 14.55 | -14.34 | 3 of 19 |
+| ICON-D2 (DWD), raw, same timing rule | 8.40 | -1.13 | 11.07 | -2.97 | 10 of 19 |
+| ICON-CH1 (MeteoSwiss), raw, newer runs | 8.07 | -0.77 | 10.21 | -1.20 | 11 of 19 |
+| IFS (ECMWF), raw, same timing rule | 7.97 | -1.63 | 11.89 | -8.78 | 8 of 19 |
 
 Swiss reference products, each on the station-days where it is available:
 
 | Product | Station-days | Its error (cm) | Our model, same days (cm) | Station-days with ≥ 10 cm measured | Its error there (cm) | Our model there (cm) |
 |---|--:|--:|--:|--:|--:|--:|
-| SLF new-snow map (class midpoint) | 1,748 | 1.96 | 1.46 | 196 | 7.40 | 7.31 |
-| SLF avalanche bulletin | 1,748 | 2.29 | 1.46 | 196 | 7.98 | 7.31 |
+| SLF new-snow map (class midpoint) | 1,844 | 1.86 | 1.37 | 195 | 7.23 | 7.15 |
+| SLF avalanche bulletin | 1,844 | 2.19 | 1.37 | 195 | 7.81 | 7.15 |
 
 Neither product is designed for this comparison: the new-snow map only gives classes (1–10 cm, 10–20 cm …; scored at the class midpoint), and the avalanche bulletin covers 16 to 16 UTC, is written for avalanche terrain rather than study plots, and its second half is published 10 hours after our forecast.
 
