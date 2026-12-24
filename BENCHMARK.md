@@ -4,7 +4,7 @@
 
 **A pre-registered live test, winter 2026/27.** Every morning before 06 UTC, a statistical post-processing model turns two numerical weather forecasts, ICON-D2 (DWD) and IFS (ECMWF), into a probabilistic forecast of the next 24 hours' new snow at 99 study plots of the WSL Institute for Snow and Avalanche Research SLF. The next morning the forecast is compared with the measurement. The models were frozen on 2 December 2026; forecasts issued from 3 December 2026 to 29 April 2027 are scored under rules fixed in advance.
 
-> **Live status** (updated automatically after every run): forecast issued 24 Dec 2026, run started 04:47 UTC, on time · 20 scored days with a measurement so far
+> **Live status** (updated automatically after every run): forecast issued 24 Dec 2026, run started 05:12 UTC, on time · 20 scored days with a measurement so far
 
 ## Key results
 
