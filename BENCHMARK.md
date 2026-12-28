@@ -4,7 +4,7 @@
 
 **A pre-registered live test, winter 2026/27.** Every morning before 06 UTC, a statistical post-processing model turns two numerical weather forecasts, ICON-D2 (DWD) and IFS (ECMWF), into a probabilistic forecast of the next 24 hours' new snow at 99 study plots of the WSL Institute for Snow and Avalanche Research SLF. The next morning the forecast is compared with the measurement. The models were frozen on 2 December 2026; forecasts issued from 3 December 2026 to 29 April 2027 are scored under rules fixed in advance.
 
-> **Live status** (updated automatically after every run): forecast issued 28 Dec 2026, run started 04:47 UTC, on time · 24 scored days with a measurement so far
+> **Live status** (updated automatically after every run): forecast issued 28 Dec 2026, run started 05:12 UTC, on time · 24 scored days with a measurement so far
 
 ## Key results
 
@@ -27,7 +27,7 @@ Mean absolute error of the forecast median in cm; both forecasts on the same sta
   <img src="figures/today_light.svg" alt="Forecast medians by station elevation, and the stations with the highest forecast" width="760">
 </picture>
 
-Our model expects the most new snow at **Weissfluhjoch (2536 m)**: 2 cm, with an 80 % interval of 0 to 4 cm. Raw ICON-D2 gives 6 cm there, raw ICON-CH1 7 cm. At least 1 cm is expected at 3 of 99 stations, at least 10 cm at 0.
+Our model expects the most new snow at **Weissfluhjoch (2536 m)**: 2 cm, with an 80 % interval of 0 to 4 cm. Raw ICON-D2 gives 6 cm there, raw ICON-CH1 6 cm. At least 1 cm is expected at 3 of 99 stations, at least 10 cm at 0.
 
 Yellow triangles: new snow from the SLF avalanche bulletin of yesterday 16 UTC, the newest at forecast time, converted to station elevation. It covers 16 to 16 UTC and is written for avalanche terrain, not study plots, so it is shown for orientation only.
 
